@@ -1,0 +1,425 @@
+﻿@model List<vendor_approval.Models.Combinedviewmodel>
+@{
+    // Function to get only the required portion of the flight name using regex.
+    string GetFlightInfo(string remarks)
+
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(remarks, @"^([^\n]+)\n([^\n]+)");
+
+        return match.Success ? $"{match.Groups[1].Value}{Environment.NewLine}{match.Groups[2].Value}" : remarks;
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        .container {
+            margin-top: 30px;
+            min-width: 100% !important;
+            width: 100% !important;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 15px; /* Smaller font for compact view */
+            margin: 10px; /* Reduced margin */
+        }
+
+        .center {
+            width: 95%; /* Increased width for center tables */
+            margin: auto;
+            margin-top: 10px; /* Reduced top margin */
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            border: 1px solid #dddddd;
+            font-size: 15px; /* Smaller font */
+        }
+
+        th, td {
+            border: 1px solid #dddddd;
+            padding: 4px; /* Reduced padding */
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        /* Icons and action buttons adjustments */
+        #printingLogo, #goback {
+            width: 85px;
+            height: 40px;
+        }
+
+        .custom-header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+            .custom-header img {
+                width: 60px;
+                height: auto;
+            }
+
+            .custom-header h1 {
+                font-weight: 200;
+                font-size: 1.5rem;
+                color: GrayText;
+                text-align: center;
+                margin-bottom: 7px;
+                font-family: 'Arial', sans-serif;
+            }
+
+            .custom-header .btn {
+                margin-top: 8px;
+            }
+
+        .page-break {
+            page-break-before: always;
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+
+</head>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<body>
+    <div id="contentToDownload">
+        <div class="actions" style="position: relative; width: 100%;">
+            <button type="button" id="downloadPdf" class="btn btn-success px-3 py-2"
+                    style="position: absolute; top: 0; right: 0;">
+                <i class="fas fa-download"></i>
+            </button>
+        </div>
+        <div class="custom-header">
+            <img src="/images/sun logo.jpg" alt="Sun Logo" />
+            <br />
+            <br />
+            <h1 class="form-title"><strong>Travel Requisition Form</strong></h1>
+        </div>
+        <div class="center ">
+            <table>
+                <div style="display: flex; justify-content: flex-end; align-items: center; gap: 10px;">
+
+                    <a href="#" id="printingLogo" style="display: flex; justify-content: center; align-items: center;">
+                        <img src="/images/print.jpg" alt="Print" style="width: 40px; height: 40px;" />
+                    </a>
+                </div>
+        </div>
+        <div style="right">
+            <a href="#" id="goback">
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="25" fill="skyblue" class="bi bi-skip-backward-btn" viewBox="0 0 16 16">
+                    <path d="M11.21 5.093A.5.5 0 0 1 12 5.5v5a.5.5 0 0 1-.79.407L8.5 8.972V10.5a.5.5 0 0 1-.79.407L5 8.972V10.5a.5.5 0 0 1-1 0v-5a.5.5 0 0 1 1 0v1.528l2.71-1.935a.5.5 0 0 1 .79.407v1.528z" />
+                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 0a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" />
+                </svg>
+            </a>
+        </div>
+        <div style="display: flex; justify-content: space-between; ">
+            <div style="right">
+                <h10><b>Requisition ID:</b> @(Model != null ? Model.FirstOrDefault().travel_request_id : "N/A")</h10>
+            </div>
+            <div style="float :right">
+                <h10><b>Date:</b> @Html.Raw(Model.FirstOrDefault().Travel_date != null ? Convert.ToDateTime(Model.FirstOrDefault().Travel_date).ToString("dd.MMM.yyyy") : "N/A")</h10>
+            </div>
+        </div>
+        </br>
+        <tr>
+            <th>Name</th>
+            <td>@Model.FirstOrDefault()?.Name </td>
+        </tr>
+        <tr>
+            <th>Employee ID</th>
+            <td>@Model.FirstOrDefault()?.emp_id</td>
+        </tr>
+        <tr>
+            <th>Designation</th>
+            <td>@Model.FirstOrDefault()?.Designation</td>
+        </tr>
+        <tr>
+            <th>Department</th>
+            <td>@Model.FirstOrDefault()?.Department </td>
+        </tr>
+        <tr>
+            <th>Mobile Number</th>
+            <td>@Model.FirstOrDefault()?.travel_contact_number </td>
+        </tr>
+
+        <tr>
+            <th>Extension</th>
+            <td>@Model.FirstOrDefault()?.Extension </td>
+        </tr>
+        <tr>
+            <th>Email ID</th>
+            <td>@Model.FirstOrDefault()?.Email_id </td>
+        </tr>
+        <tr>
+            <th>Date of Travel</th>
+
+            <td> @Html.Raw(Model.FirstOrDefault().Travel_date != null ? @Convert.ToDateTime(Model.FirstOrDefault().Travel_date).ToString("dddd,dd.MMM.yyyy") + "</div></li></ul>" : "")</td>
+        </tr>
+        <tr>
+            <th>Date of return</th>
+
+            <td> @Html.Raw(Model.LastOrDefault().End_date != null ? @Convert.ToDateTime(Model.LastOrDefault().End_date).ToString("dddd,dd.MMM.yyyy") + "</div></li></ul>" : "")</td>
+
+        </tr>
+        @*  <tr>
+        <th>Mode_of_pay</th>
+        <td>@Model.FirstOrDefault()?.Mode_of_pay </td>
+        </tr>
+        *@
+        <tr>
+            <th>Tour advance</th>
+            <td>@Model.FirstOrDefault()?.Tour_advance INR </td>
+        </tr>
+        <tr>
+            <th>Mode Of Payment</th>
+            <td>@Model.FirstOrDefault()?.travel_payment </td>
+        </tr>
+
+        <tr>
+            <th>Tour Description</th>
+            <td>@Model.FirstOrDefault()?.Tour_description </td>
+        </tr>
+        </table>
+    </div>
+    </br>
+
+    <div class="center ">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mode of Travel</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Travel Date</th>
+                    <th>Airline 1</th>
+                    <th>Airline 2</th>
+                    <th>Airline 3</th>
+                    <th>Fare 1</th>
+                    <th>Fare 2</th>
+                    <th>Fare 3</th>
+                    <th>Travel Desk</th>
+                    <th>GM</th>
+                    <th>
+                        COO
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.travel_mode</td>
+                        <td>@item.Arrival</td>
+                        <td>@item.Departure</td>
+
+                        <td> @Html.Raw(item.Travel_date != null ? @Convert.ToDateTime(item.Travel_date).ToString("dddd,dd.MMM.yyyy") + "</div></li></ul>" : "")</td>
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.Vendor1FlightName))
+                            {
+                                @GetFlightInfo(item.Vendor1FlightName)
+                            }
+                            else
+                            {
+                                <span>&nbsp;</span> <!-- Empty box -->
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.Vendor2FlightName))
+                            {
+                                @GetFlightInfo(item.Vendor2FlightName)
+                            }
+                            else
+                            {
+                                <span>&nbsp;</span> <!-- Empty box -->
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.Vendor3FlightName))
+                            {
+                                @GetFlightInfo(item.Vendor3FlightName)
+                            }
+                            else
+                            {
+                                <span>&nbsp;</span> <!-- Empty box -->
+                            }
+                        </td>
+                        @*
+                    <td>@item.Vendor1FlightName</td>
+                    <td>@item.Vendor2FlightName</td>
+                    <td>@item.Vendor3FlightName</td>
+                    *@
+                        <td>
+                            @if (item.finalAmount1 != null)
+                            {
+                                @item.finalAmount1
+                            }
+                        </td>
+
+                        <td>
+                            @if (item.finalAmount2 != null)
+                            {
+                                @item.finalAmount2
+                            }
+                        </td>
+                        <td>
+                            @if (item.finalAmount3 != null)
+                            {
+                                @item.finalAmount3
+                            }
+                        </td>
+
+                        <td>@(item.FirstLevelrecommendAmount ?? item.SecondLevelrecommendAmount ?? item.thirdLevelrecommendAmount ?? 0)</td>
+                        <td>@(item.Vendor1Amount ?? item.Vendor2Amount ?? item.Vendor3Amount ?? 0)</td>
+                        <td>@(item.FirstLevelApprovalAmount ?? item.SecondLevelApprovalAmount ?? item.thirdLevelApprovalAmount ?? 0)</td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    </br>
+
+    <div class="log-section center ">
+        <table>
+            <thead>
+                <tr>
+                    @* <th>Log Entry ID</th>*@
+                    @*  <th>Requisition ID</th>*@
+                    @*  <th>Employee ID</th>*@
+                    <th>Name</th>
+                    <th>Designation</th>
+                    <th>Department</th>
+                    @*   <th>Phase</th>*@
+                    @*   <th>Level</th>*@
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var logEntry in ViewBag.RequestLogs)
+                {
+                    <tr>
+                        @*  <td>@logEntry.LogEntry.id</td>*@
+                        @* <td>@logEntry.LogEntry.requisition_id</td>*@
+                        @* <td>@logEntry.LogEntry.emp_id</td>*@
+                        <td>@logEntry.EmployeeName</td>
+                        <td>@logEntry.EmployeeDesignation</td>
+                        <td>@logEntry.EmployeeDepartment</td>
+                        @*  <td>@logEntry.LogEntry.phase</td>*@
+                        @*  <td>@logEntry.LogEntry.level</td>*@
+                        <td>
+                            @if (logEntry.LogEntry.created_on != null)
+                            {
+
+                                <span>Approve On:@logEntry.LogEntry.created_on?.ToString("dddd, dd.MMM.yyyy HH:mm")</span>
+                            }
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    </div>
+</body>
+</html>
+
+<script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.js"></script>
+</head>
+
+<script>
+
+    document.getElementById("goback").addEventListener("click", function (event) {
+        event.preventDefault();
+        window.history.back();
+    });
+</script>
+
+<script>
+    document.getElementById('printingLogo').addEventListener('click', function () {
+        // Hide elements before printing
+        document.querySelectorAll('.navbar, .recommended-input, .btn').forEach(element => {
+            element.style.display = 'none';
+            document.getElementById('printingLogo').style.display = 'none';
+            document.getElementById('goback').style.display = 'none';
+
+        });
+
+        // Trigger the print
+        window.print();
+
+        // Show elements again after printing
+        setTimeout(() => {
+            document.querySelectorAll('.navbar, .recommended-input, .btn').forEach(element => {
+                element.style.display = '';
+                document.getElementById('printingLogo').style.display = 'block';
+                document.getElementById('goback').style.display = 'block';
+            });
+        }, 1000); // Add a short delay to ensure print dialog has opened
+    });
+</script>
+<script>
+    document.getElementById('downloadPdf').addEventListener('click', function () {
+        // Select elements to hide
+
+        const headers = document.querySelectorAll('header, h1, h2, h3, h4, h5, h6'); // Select all headers
+        const printLogo = document.getElementById('printingLogo');
+        const goBackLogo = document.getElementById('goback');
+        const downloadButton = document.getElementById('downloadPdf');
+
+        // Hide the headers and other elements
+        headers.forEach(header => header.style.display = 'none');
+        printLogo.style.display = 'none';
+        goBackLogo.style.display = 'none';
+        downloadButton.style.display = 'none';
+
+        // Select the part of the document to download
+        const element = document.body; // Replace with specific container ID if needed
+
+        // Configure the PDF generation options
+
+        const options = {
+            margin: 0.2, // Inches - smaller margin
+            filename: 'TravelRequestDetails.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: {
+                scale: 1.2, // Reduced scale for smaller text
+            },
+            jsPDF: {
+                unit: 'mm', // Use millimeters for better control
+                format: [195, 265], // A5 dimensions: 148mm x 210mm
+                orientation: 'Landscape' // Change to 'landscape' if required
+            }
+        };
+        // Generate and save the PDF
+        html2pdf()
+            .set(options)
+            .from(element)
+            .save()
+            .then(() => {
+                // Show hidden elements after the PDF is saved
+                headers.forEach(header => header.style.display = 'block');
+                printLogo.style.display = 'block';
+                goBackLogo.style.display = 'block';
+                downloadButton.style.display = 'block';
+            })
+            .catch((error) => {
+                console.error('Error generating PDF:', error);
+                // Show hidden elements in case of an error
+                headers.forEach(header => header.style.display = 'block');
+                printLogo.style.display = 'block';
+                goBackLogo.style.display = 'block';
+                downloadButton.style.display = 'block';
+            });
+    });
+</script>

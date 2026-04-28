@@ -1,0 +1,173 @@
+﻿@model vendor_approval.Models.Combinedviewmodel
+
+<div> class="container"</div>
+    <h2>Create New Travel Request</h2>
+
+    <form asp-action="Create" method="post" class="form-horizontal">
+        <div class="form-group">
+            <label asp-for="emp_id" class="control-label"></label>
+            <input asp-for="emp_id" class="form-control" />
+            <span asp-validation-for="emp_id" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="travel_request_detail_id" class="control-label"></label>
+            <input asp-for="travel_request_detail_id" class="form-control" />
+            <span asp-validation-for="travel_request_detail_id" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="travel_request_date" class="control-label"></label>
+            <input asp-for="travel_request_date" class="form-control" type="date" />
+            <span asp-validation-for="travel_request_date" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Name" class="control-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="travel_contact_number" class="control-label"></label>
+            <input asp-for="travel_contact_number" class="form-control" />
+            <span asp-validation-for="travel_contact_number" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Designation" class="control-label"></label>
+            <input asp-for="Designation" class="form-control" />
+            <span asp-validation-for="Designation" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Department" class="control-label"></label>
+            <input asp-for="Department" class="form-control" />
+            <span asp-validation-for="Department" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="sub_department" class="control-label"></label>
+            <input asp-for="sub_department" class="form-control" type="text" />
+            <span asp-validation-for="sub_department" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Date_of_travel" class="control-label"></label>
+            <input asp-for="Date_of_travel" class="form-control" type="date" />
+            <span asp-validation-for="Date_of_travel" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Date_of_retuen" class="control-label"></label>
+            <input asp-for="Date_of_retuen" class="form-control" type="date" />
+            <span asp-validation-for="Date_of_retuen" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Departure" class="control-label"></label>
+            <input asp-for="Departure" class="form-control" type="text" />
+            <span asp-validation-for="Departure" class="text-danger"></span>
+
+        </div>
+        <div class="form-group">
+            <label asp-for="Arrival" class="control-label"></label>
+            <input asp-for="Arrival" class="form-control" type="text" />
+            <span asp-validation-for="Arrival" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="travel_request_date" class="control-label"></label>
+            <input asp-for="travel_request_date" class="form-control" type="date" />
+            <span asp-validation-for="travel_request_date" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="travel_vendor_id" class="form-label">Travel Vendor ID</label>
+            <input type="number" class="form-control" asp-for="travel_vendor_id">
+            <span asp-validation-for="travel_vendor_id" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="vendor_name" class="form-label">Vendor Name</label>
+            <input type="text" class="form-control" asp-for="vendor_name">
+            <span asp-validation-for="vendor_name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="vendor_details" class="form-label">Vendor Details</label>
+            <input type="text" class="form-control" asp-for="vendor_details">
+            <span asp-validation-for="vendor_details" class="text-danger"></span>
+        </div>
+         <div class="mb-3">
+            <label asp-for="status" class="form-label">Status</label>
+            <input type="number" class="form-control" asp-for="status">
+            <span asp-validation-for="status" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="created_on" class="control-label">Created On</label>
+            <input type="date" id="textdob" class="form-control" asp-for="created_on">
+            <span asp-validation-for="created_on" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="travel_request_detail_id" class="form-label">Travel Request ID</label>
+            <input type="text" class="form-control" asp-for="travel_request_detail_id">
+            <span asp-validation-for="travel_request_detail_id" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="amount_quoted" class="form-label">Amount Quoted</label>
+            <input type="number" class="form-control" asp-for="amount_quoted">
+            <span asp-validation-for="amount_quoted" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="travel_vendor_detail_id" class="form-label">Travel Vendor Detail ID</label>
+            <input type="number" class="form-control" asp-for="travel_vendor_detail_id">
+            <span asp-validation-for="travel_vendor_detail_id" class="text-danger"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label asp-for="created_by" class="form-label">Created By</label>
+            <input type="number" class="form-control" asp-for="created_by">
+            <span asp-validation-for="created_by" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="updated_by" class="form-label">Updated By</label>
+            <input type="number" class="form-control" asp-for="updated_by">
+            <span asp-validation-for="updated_by" class="text-danger"></span>
+        </div>
+      
+      
+        <div class="col-md-6">
+            <label asp-for="updated_on" class="control-label">updated_on </label>
+            <input type="date" id="textdob" class="form-control" asp-for="updated_on">
+            <span asp-validation-for="updated_on" class="text-danger"></span>
+        </div>
+<button type="submit" class="btn btn-primary">Submit</button>
+   
+     
+</form>
+@* <script>
+    function submitForm(event) {
+        event.preventDefault();
+
+        var form = event.target;
+        var formData = new FormData(form);
+
+        fetch(form.action, {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Handle successful request here, e.g., redirect or show a success message
+                } else {
+                    showPopup(data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+    }
+
+    function showPopup(message) {
+        var modalBody = document.getElementById("modalBody");
+        modalBody.innerText = message;
+
+        var myModal = new bootstrap.Modal(document.getElementById('errorModal'), {
+            backdrop: 'static', // Prevent closing by clicking outside
+            keyboard: false     // Prevent closing by pressing Escape key
+        });
+
+        myModal.show();
+    }
+</script>
+*@

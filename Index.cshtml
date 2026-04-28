@@ -1,0 +1,272 @@
+﻿@model List<vendor_approval.Models.Combinedviewmodel>
+@using System.Globalization
+<form asp-controller="vendorreport" asp-action="Index" method="get" class="d-flex justify-content-end align-items-center mb-4 gap-3">
+    <!-- Search Input -->
+    <input type="text" name="searchString" placeholder="emp_id, name, designation, dept..." class="form-control" style="width: 200px;text-transform: uppercase;"
+           oninput="this.value = this.value.toUpperCase();" />
+
+    <!-- Month Dropdown -->
+    <div class="d-flex align-items-center">
+        <label for="month" class="form-label me-2 mb-0">Month:</label>
+        @Html.DropDownList("month", Enumerable.Range(1, 12).Select(m =>
+                 new SelectListItem
+        {
+            Value = m.ToString(),
+            Text = CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m)
+        }), "Select Month", new { @class = "form-select w-auto" })
+    </div>
+
+    <!-- Year Dropdown -->
+    <div class="d-flex align-items-center">
+        <label for="year" class="form-label me-2 mb-0">Year:</label>
+        @Html.DropDownList("year", Enumerable.Range(1980, DateTime.Now.Year - 1980 + 1).Select(y =>
+                 new SelectListItem
+        {
+            Value = y.ToString(),
+            Text = y.ToString()
+        }), "Select Year", new { @class = "form-select w-auto" })
+    </div>
+
+    <!-- Go and Download Buttons -->
+    <input type="submit" value="Search" class="btn btn-primary px-3 py-2" />
+    <button type="button" id="downloadBtn" class="btn btn-success px-3 py-2">
+        <i class="fas fa-download"></i> Download
+    </button>
+
+    <a class="btn btn-primary"
+       asp-area="" asp-controller="OldReport" asp-action="Index"
+       style="font-size: 1.2rem; padding: 5px 10px;">
+        <span>Detail Report</span>
+    </a>
+</form>
+<style>
+    .container {
+        margin-top: 60px;
+        /*  margin-left: 50px !important; */
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9fafb;
+    }
+
+    .form-label {
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+
+    .form-control, .form-select {
+        width: auto;
+        min-width: 150px;
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+    }
+
+    .table {
+        margin-top: 20px;
+        font-size: 0.9rem;
+    }
+
+        .table thead {
+            background-color: #007bff;
+            color: white;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: #e9f7fe;
+    }
+
+    .table-bordered td, .table-bordered th {
+        border: 1px solid #dee2e6;
+    }
+
+    .btn-info {
+        color: white;
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+        color: #fff;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+        color: #fff;
+    }
+</style>
+
+<body>
+    <title>Travel Master</title>
+    <table id="createexcel" class="table" cellspacing="0" style="border-collapse:collapse">
+        <thead class="column-heading">
+            <tr class="header" style="font-weight:bold">
+
+                @*  <th>Requisition Id</th> *@
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Department</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>Airline 1</th>
+                <th>Airline 2</th>
+                <th>Airline 3</th>
+                <th>Level 1 Approval</th>
+                <th>Level 2 Approval</th>
+                <th>Level 3 Approval</th>
+
+                <th> Action</th>
+
+            </tr>
+        </thead>
+</body>
+</html>
+@if (Model != null)
+{
+    @foreach (var employee in Model)
+    {
+        <tr>
+
+            @*   <td>
+    @employee.travel_request_id
+
+    </td> *@
+            <td>@employee.emp_id</td>
+            <td>@employee.Name</td>
+
+            <td>@employee.Designation</td>
+            <td>@employee.Department</td>
+
+            <td class="border-bottom-0">
+                @Html.Raw(employee.Travel_date != null ? @Convert.ToDateTime(employee.Travel_date).ToString("dd.MMM.yyyy") + "</div></li></ul>" : "")
+            </td>
+            <td class="border-bottom-0">
+                @Html.Raw(employee.End_date != null ? @Convert.ToDateTime(employee.End_date).ToString("dd.MMM.yyyy") + "</div></li></ul>" : "")
+            </td>
+            <td>@employee.Arrival</td>
+            <td>@employee.Departure</td>
+            <!-- Airline 1 -->
+            <td>
+                @if (!string.IsNullOrEmpty(employee.Vendor1FlightName))
+                {
+                    <span>@employee.Vendor1FlightName</span>
+
+                    <br />
+                }
+                @if (employee.finalAmount1 > 0)
+                {
+                    <strong>Amount:</strong> @employee.finalAmount1
+
+                    <br />
+                }
+            </td>
+
+            <!-- Airline 2 -->
+            <td>
+                @if (!string.IsNullOrEmpty(employee.Vendor2FlightName))
+                {
+                    <span>@employee.Vendor2FlightName</span>
+
+                    <br />
+                }
+                @if (employee.finalAmount2 > 0)
+                {
+                    <strong>Amount:</strong> @employee.finalAmount2
+
+                    <br />
+                }
+            </td>
+
+            <!-- Airline 3 -->
+            <td>
+                @if (!string.IsNullOrEmpty(employee.Vendor3FlightName))
+                {
+                    <span>@employee.Vendor3FlightName</span>
+
+                    <br />
+                }
+                @if (employee.finalAmount3 > 0)
+                {
+                    <strong>Amount:</strong> @employee.finalAmount3
+
+                    <br />
+                }
+            </td>
+            <td>@(employee.FirstLevelrecommendAmount ?? employee.SecondLevelrecommendAmount ?? employee.thirdLevelrecommendAmount ?? 0)</td>
+            <td>@(employee.Vendor1Amount ?? employee.Vendor2Amount ?? employee.Vendor3Amount ?? 0)</td>
+            <td>@(employee.FirstLevelApprovalAmount ?? employee.SecondLevelApprovalAmount ?? employee.thirdLevelApprovalAmount ?? 0)</td>
+
+
+            @*
+
+    <td>
+    <a asp-controller="report" asp-action="Detail" asp-route-travel_request_id="@employee.travel_request_detail_id" class="btn btn-primary">
+    View Report
+    </a>
+    </td>
+    *@
+            <td>
+                <a asp-controller="report" asp-action="Detail" asp-route-travel_request_id="@employee.travel_request_id" class="btn btn-primary btn-sm">
+                    @employee.travel_request_id
+
+                </a>
+            </td>
+
+
+        </tr>
+    }
+
+}
+</table>
+
+<script type="text/javascript">
+    function Edit(element) {
+        var travel_request_id = $(element).closest('tr').find('input[type=hidden]').val();
+        console.log("Redirecting to ID:", travel_request_id);
+        window.location.href = "/report/Detail?travel_request_id=" + travel_request_id;
+    }
+
+</script>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#downloadBtn').on('click', function () {
+                // Convert HTML table to a workbook
+                var wb = XLSX.utils.table_to_book(document.getElementById('createexcel'), { sheet: "Travel_Report" });
+                // Export to Excel
+                XLSX.writeFile(wb, "Travel_Report.xlsx");
+            });
+        });
+    </script>
+}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f9fa;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #e9f7fe;
+    }
+
+    .btn {
+        padding: 5px 15px;
+    }
+</style>
